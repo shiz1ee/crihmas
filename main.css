@@ -366,3 +366,29 @@ textarea:focus {
 #treeArea.placing .gift {
     pointer-events: none;
 }
+
+#ownerButton {
+    position: fixed;
+    bottom: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px;
+}
+
+#ownerButton:hover {
+    color: var(--green);
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}

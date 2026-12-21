@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crihmas!</title>
     <link rel="stylesheet" href="main.css">
-    <script src="script.js" defer></script>
+    <script  type="module" src="script.js" ></script>
 </head>
 <body>
     <main class="container">
@@ -81,6 +81,26 @@
         <p id="readSender"></p>
 
         <button id="closeButton">close</button>
+    </dialog>
+
+    <button id="ownerButton">owner</button>
+
+    <dialog id="loginDialog">
+        <form id="loginForm">
+            <h2>owner login</h2>
+
+            <input type="email" id="email" placeholder="email" autocomplete="username" required>
+
+            <input typ="password" id="password" placeholder="password" autocomplete="current-password" required>
+
+            <div class="controls">
+                <button type="submit">login</button>
+
+                <button type="button" id="cancelLogin" class="outline">
+                    cancel
+                </button>
+            </div>
+        </form>
     </dialog>
 </body>
 </html>

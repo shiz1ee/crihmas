@@ -1,3 +1,13 @@
+import {
+    saveGift,
+    watchGifts,
+    getMessage,
+    login,
+    logout,
+    isOwner,
+    watchOwner
+} from "./firebase.js";
+
 const treeArea = document.getElementById("treeArea");
 const hangButton = document.getElementById("hangButton");
 const cancelButton = document.getElementById("cancelButton");
@@ -20,6 +30,13 @@ const readMessage = document.getElementById("readMessage");
 const readSender = document.getElementById("readSender");
 const closeButton = document.getElementById("closeButton");
 
+const ownerButton = document.getElementById("ownerButton");
+const loginDialog = document.getElementById("loginDialog");
+const loginForm = document.getElementById("loginForm");
+const cancelLogin = document.getElementById("cancelLogin");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
 
 
 let placing = false;
@@ -27,7 +44,7 @@ let selectedGift = 1;
 let position = null;
 let preview = null;
 
-const gifts = [];
+let gifts = [];
 
 function setPlacementMode(active) {
     placing = active;
@@ -167,13 +184,30 @@ closeButton.addEventListener("click", () => {
     readDialog.close();
 });
 
-function openGift(gift) {
+ async function openGift(gift) {
     if (placing) return;
 
-    readMessage.textContent = gift.message;
-    readSender.textContent = `-${gift.sender}`;
+    if (!isOwner()) {
+        alert("only the tree owner can open this gift!");
+        return;
+    }
 
-    readDialog.showModal();
+    try {
+        const data = await getMessage(gift.id);
+
+        if (!data || !isOwner()) return;
+
+        readMessage.textContent = data.message;
+        readSender.textContent = `-${data.sender}`;
+
+        if (!readDialog.open) {
+            readDialog.showModal();
+        }
+    } catch (error) {
+        console.error(error);
+        alert("couldn't open this gift!");
+    }
+    
 }
 
 function renderGift(gift) {
@@ -207,7 +241,7 @@ function updateCount() {
     }!`;
 }
 
-messageForm.addEventListener("submit", event => {
+messageForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     if (!position) return;
@@ -228,15 +262,82 @@ messageForm.addEventListener("submit", event => {
         message: text
     };
 
-    gifts.push(gift);
+    const button = messageForm.querySelector(
+        'button[type="submit"]'
+    );
 
-    renderGift(gift);
+    if (button.disabled) return;
+
+    button.disabled = true;
+    backButton.disabled = true;
+    button.textContent = "sending...";
+
+    try {
+        await saveGift(gift);
+
+        messageDialog.close();
+        setPlacementMode(false);
+    } catch (error) {
+        console.error(error);
+        alert("couldn't send your gift, try again!");
+    } finally {
+        button.disabled = false;
+        backButton.disabled = false;
+        button.textContent = "send gift!";
+    }
+});
+
+messageDialog.addEventListener("cancel", event => {
+    if (backButton.disabled) event.preventDefault();
+});
+
+watchGifts(data => {
+    gifts = data;
+
+    giftLayer.querySelectorAll(".gift:not(.preview)")
+        .forEach(element => element.remove());
+
+    gifts.forEach(renderGift);
+
     updateCount();
+});
 
-    messageDialog.close();
-    messageForm.reset();
+ownerButton.addEventListener("click", async () => {
+    if (isOwner()) {
+        await logout();
+        return;
+    }
 
-    charCount.textContent = "0 / 500";
+    loginDialog.showModal();
+});
 
-    setPlacementMode(false);
+cancelLogin.addEventListener("click", () => {
+    loginDialog.close();
+});
+
+loginDialog.addEventListener("close", () => {
+    loginForm.reset();
+});
+
+loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    try {
+        await login(email.value.trim(), password.value);
+
+        loginDialog.close();
+    } catch (error) {
+        console.error(error);
+        alert("login failed!");
+    }
+});
+
+watchOwner(owner => {
+    ownerButton.textContent = owner ? "logout" : "owner";
+
+    if (!owner) {
+        readDialog.close();
+        readMessage.textContent = "";
+        readSender.textContent = "";
+    }
 });
