@@ -202,7 +202,7 @@ function renderGift(gift) {
 function updateCount() {
     const total = gifts.length;
 
-    count.textContent = `${total} %{
+    count.textContent = `${total} ${
         total === 1 ? "gift" : "gifts"
     }!`;
 }
