@@ -8,11 +8,10 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-
     <main class="container">
         <header>
             <p class="subtitle">a little christmas corner</p>
-            <h1>GIFRSSS YAYYY</h1>
+            <h1>GIFTSSS YAYYY</h1>
             <p id="count">0 gifts!</p>
         </header>
 
@@ -24,10 +23,8 @@
             <img  id="treeImg" src="tree.png" alt="christmas tree">
             <div id="giftLayer"></div>
         </div>
-
         <div id="giftPicker" hidden>
             <p>Pick your gift!</p>
-
             <div class="giftOptions">
                 <button class="giftOption" data-gift="1">
                     <img src="gift1.png" alt="blue gift">
@@ -42,7 +39,6 @@
                 </button>
             </div>
         </div>
-
         <div class="controls">
             <button id="hangButton">leave me a gift!</button>
             <button id="confirmButton" hidden>
@@ -52,11 +48,39 @@
                 cancel :[
             </button>
         </div>
-
         <footer>
             made for a little christmas chaos.
         </footer>
     </main>
+    <dialog id="messageDialog">
+        <form id="messageForm">
+            <h2>a little something...</h2>
 
+            <label for="sender">from</label>
+            <input id="sender" type="text" placeholder="your name" maxlength="25" required>
+
+            <label for="message">your message</label>
+            <textarea id="message" placeholder="write something nice..." maxlength="500" rows="5" required></textarea>
+
+            <small id="charCount">0 / 500</small>
+
+            <div class="controls">
+                <button type="submit">send gift!</button>
+
+                <button type="button" id="backButton" class="outline">
+                    go back
+                </button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="readDialog">
+        <h2>you got a gift!</h2>
+
+        <p id="readMessage"></p>
+
+        <p id="readSender"></p>
+
+        <button id="closeButton">close</button>
+    </dialog>
 </body>
 </html>

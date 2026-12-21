@@ -16,7 +16,7 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: Georgia, serif;
@@ -56,7 +56,7 @@ header h1 {
     height: 0;
     flex: 1;
     min-height: 0;
-    max-height: 600px;
+    max-height: min(600px, calc(150vw - 60px));
     max-width: 100%;
     aspect-ratio: 2 / 3;
     margin: auto;
@@ -238,4 +238,131 @@ footer {
     footer {
         display: none;
     }
+}
+
+@media (max-height: 480px) {
+    .subtitle,
+    #giftPicker p {
+        display: none;
+    }
+
+    .container {
+        padding-block: 4px;
+        gap: 4px;
+    }
+}
+
+dialog {
+    width: min(90%, 380px);
+    max-height: 90dvh;
+    padding: 28px;
+    border: 1px solid #b9a891;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    overflow: auto;
+    box-shadow: 0 12px 40px #30201625;
+}
+
+dialog::backdrop {
+    background: #241c1866;
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: appear 0.2s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+dialog h2 {
+    margin: 0 0 20px;
+    color: var(--red);
+    font-size: 24px;
+    text-align: center;
+}
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 15px;
+    color: var(--green);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: #fffaf2;
+    border: 1px solid #cbbca8;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+}
+
+textarea {
+    resize: none;
+    line-height: 1.5;
+}
+
+input:focus,
+textarea:focus {
+    outline: 1px solid var(--green);
+    border-color: var(--green);
+}
+
+#charCount {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#readDialog {
+    text-align: center;
+}
+
+#readMessage {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+#readSender {
+    text-align: right;
+    color: var(--green);
+    font-style: italic;
+    overflow-wrap: anywhere;
+    margin-bottom: 24px;
+}
+
+.gift:not(.preview) {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: scale 0.2s;
+}
+
+.gift:not(.preview):hover {
+    scale: 1.12;
+}
+
+#treeArea.placing .gift {
+    pointer-events: none;
 }
