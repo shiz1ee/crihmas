@@ -25,8 +25,29 @@
             <div id="giftLayer"></div>
         </div>
 
+        <div id="giftPicker" hidden>
+            <p>Pick your gift!</p>
+
+            <div class="giftOptions">
+                <button class="giftOption" data-gift="1">
+                    <img src="gift1.png" alt="blue gift">
+                </button>
+
+                <button class="giftOption" data-gift="2">
+                    <img src="gift2.png" alt="yellow gift">
+                </button>
+
+                <button class="giftOption" data-gift="3">
+                    <img src="gift3.png" alt=" red gift">
+                </button>
+            </div>
+        </div>
+
         <div class="controls">
             <button id="hangButton">leave me a gift!</button>
+            <button id="confirmButton" hidden>
+                looks good!
+            </button>
             <button id="cancelButton" class="outline" hidden>
                 cancel :[
             </button>

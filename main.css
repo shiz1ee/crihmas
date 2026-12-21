@@ -93,7 +93,7 @@ button {
     background: var(--red);
     color: var(--bg);
     border: 1px solid var(--red);
-    border-radius: 5px;
+    border-radius: 1px;
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
@@ -119,4 +119,77 @@ footer {
     padding-top: 30px;
     font-size: 12px;
     color: var(--muted);
+}
+
+#giftPicker {
+    margin-top: 12px;
+}
+
+#giftPicker p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--green);
+}
+
+.giftOptions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.giftOption {
+    width: 65px;
+    height: 65px;
+    padding: 8px;
+    background: transparent;
+    border: 2px dashed var(--muted);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.giftOption img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    image-rendering: pixelated;
+}
+
+.giftOption:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+    opacity: 1;
+}
+
+.giftOption.selected {
+    border: 2px solid var(--green);
+    background: #18594b15;
+}
+
+.gift {
+    position: absolute;
+    width: 13%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    transform: translate(-50%, -50%);
+    image-rendering: pixelated;
+    user-select: none;
+    pointer-events: none;
+}
+
+.gift.preview {
+    opacity: 0.8;
+    animation: floatGift 1.5s ease-in-out infinite;
+}
+
+@keyframes floatGift {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -4px;
+    }
 }
