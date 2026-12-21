@@ -364,7 +364,7 @@ let toastTimer;
 function notify(text) {
     clearTimeout(toastTimer);
 
-    const parent = document.querySelector("dialog[open")
+    const parent = document.querySelector("dialog[open]")
         || document.body;
 
     parent.appendChild(toast);
@@ -372,7 +372,7 @@ function notify(text) {
     toast.textContent = text;
     toast.hidden = false;
 
-    toastTimer = setTimout(() => {
+    toastTimer = setTimeout(() => {
         toast.hidden = true;
     }, 2500);
 }
