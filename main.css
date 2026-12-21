@@ -24,13 +24,14 @@ body {
 
 .container {
     width: min(100%, 600px);
-    min-height: 100vh;
+    height: 100dvh;
     margin: auto;
-    padding: 24px 20px;
+    padding: 12px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    gap: 8px;
 }
 
 header h1 {
@@ -52,18 +53,24 @@ header h1 {
 
 #treeArea {
     position: relative;
-    width: min(100%, 320px);
-    margin: 12px auto;
+    height: 0;
+    flex: 1;
+    min-height: 0;
+    max-height: 600px;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
+    margin: auto;
     user-select: none;
 }
 
 #treeImg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     image-rendering: pixelated;
     -webkit-user-drag: none;
 }
+
 
 #giftLayer {
     position: absolute;
@@ -191,5 +198,44 @@ footer {
 
     50% {
         translate: 0 -4px;
+    }
+}
+
+header p,
+#hint,
+#giftPicker p {
+    margin: 4px 0;
+}
+
+.controls {
+    margin-top: 4px;
+}
+
+#giftPicker {
+    margin-top: 4px;
+}
+
+footer {
+    margin-top: 0;
+    padding-top: 6px;
+}
+
+@media (max-height: 700px) {
+    header h1 {
+        font-size: 26px;
+        margin: 4px 0;
+    }
+
+    .giftOption {
+        width: 50px;
+        height: 50px;
+    }
+
+    button {
+        padding: 9px 16px;
+    }
+
+    footer {
+        display: none;
     }
 }

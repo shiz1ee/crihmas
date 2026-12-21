@@ -5,7 +5,7 @@ const hint = document.getElementById("hint");
 const giftLayer = document.getElementById("giftLayer");
 const giftPicker = document.getElementById("giftPicker");
 const confirmButton = document.getElementById("confirmButton");
-const giftOptions = document.getElementByAll(".giftOption");
+const giftOptions = document.querySelectorAll(".giftOption");
 const count = document.getElementById("count");
 const treeImg = document.getElementById("treeImg");
 
@@ -24,7 +24,7 @@ function setPlacementMode(active) {
     hangButton.hidden = active;
 
     giftPicker.hidden = !active;
-    confirmation.hidden = true;
+    confirmButton.hidden = true;
 
     treeArea.classList.toggle("placing", active);
 
@@ -77,7 +77,7 @@ function prepareTree() {
     ctx.drawImage(treeImg, 0, 0);
 }
 
-if (treeImg.complete && treeImg,naturalWidth) {
+if (treeImg.complete && treeImg.naturalWidth) {
     prepareTree();
 } else {
     treeImg.addEventListener("load", prepareTree);
@@ -118,7 +118,7 @@ treeArea.addEventListener("click", event => {
 
     const rect = treeArea.getBoundingClientRect();
 
-    const x = (event.cliendX - rect.left) / rect.width;
+    const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
 
     if (!isOnTree(x, y)) {
