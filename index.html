@@ -3,15 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Crihmas!</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <h1>GIFTSSS YAYYY</h1>
-    <p id="count">0 gifts!</p>
-    <p id="hint" hidden>tap the tree where u want your gift!</p>
-    <img id="treeImg" src="tree.png" alt="christmas tree">
-    <button id="hangButton">leave me a gift!</button>
-    <button id="cancelButton" class="outline" hidden>cancel :[</button>
+    <main class="container">
+        <header>
+            <p class="subtitle">a little christmas corner</p>
+            <h1>GIFRSSS YAYYY</h1>
+            <p id="count">0 gifts!</p>
+        </header>
+
+        <p id="hint" hidden>
+            tap the tree where u want ur gift!
+        </p>
+
+        <div id="treeArea">
+            <img  id="treeImg" src="tree.png" alt="christmas tree">
+            <div id="giftLayer"></div>
+        </div>
+
+        <div class="controls">
+            <button id="hangButton">leave me a gift!</button>
+            <button id="cancelButton" class="outline" hidden>
+                cancel :[
+            </button>
+        </div>
+
+        <footer>
+            made for a little christmas chaos.
+        </footer>
+    </main>
+
 </body>
 </html>
