@@ -17,6 +17,15 @@ import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+const firebaseConfig = {
+    apiKey: "AIzaSyCgoMNBNUmPwbdWh1NwfVJU2JsI6gcVdyk",
+    authDomain: "crihmas-bdea6.firebaseapp.com",
+    projectId: "crihmas-bdea6",
+    storageBucket: "crihmas-bdea6.firebasestorage.app",
+    messagingSenderId: "468403301553",
+    appId: "1:468403301553:web:260213a04fa2e663bc8690"
+};
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);

@@ -158,6 +158,18 @@ treeArea.addEventListener("click", event => {
         return;
     }
 
+    const occupied = gifts.some(gift => {
+        const dx = Math.abs(gift.x - x);
+        const dy = Math.abs(gift.y - y);
+
+        return dx < 0.12 && dy < 0.08;
+    });
+
+    if (occupied) {
+        notify("someone already took that spot!");
+        return;
+    }
+
     position = { x, y };
 
     preview?.remove();
@@ -188,7 +200,7 @@ closeButton.addEventListener("click", () => {
     if (placing) return;
 
     if (!isOwner()) {
-        alert("only the tree owner can open this gift!");
+        notify("only the tree owner can open this gift!");
         return;
     }
 
@@ -205,7 +217,7 @@ closeButton.addEventListener("click", () => {
         }
     } catch (error) {
         console.error(error);
-        alert("couldn't open this gift!");
+        notify("couldn't open this gift!");
     }
     
 }
@@ -250,7 +262,7 @@ messageForm.addEventListener("submit", async event => {
     const text = message.value.trim();
 
     if (!name || !text) {
-        alert("fill everything in silly!");
+        notify("fill everything in silly!");
         return;
     }
 
@@ -277,9 +289,10 @@ messageForm.addEventListener("submit", async event => {
 
         messageDialog.close();
         setPlacementMode(false);
+        notify("your gift is on the tree!");
     } catch (error) {
         console.error(error);
-        alert("couldn't send your gift, try again!");
+        notify("couldn't send your gift, try again!");
     } finally {
         button.disabled = false;
         backButton.disabled = false;
@@ -326,9 +339,10 @@ loginForm.addEventListener("submit", async event => {
         await login(email.value.trim(), password.value);
 
         loginDialog.close();
+        notify("welcome back!");
     } catch (error) {
         console.error(error);
-        alert("login failed!");
+        notify("login failed!");
     }
 });
 
@@ -341,3 +355,23 @@ watchOwner(owner => {
         readSender.textContent = "";
     }
 });
+
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function notify(text) {
+    clearTimeout(toastTimer);
+
+    const parent = document.querySelector("dialog[open")
+        || document.body;
+
+    parent.appendChild(toast);
+
+    toast.textContent = text;
+    toast.hidden = false;
+
+    toastTimer = setTimout(() => {
+        toast.hidden = true;
+    }, 2500);
+}

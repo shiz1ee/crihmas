@@ -392,3 +392,124 @@ button:disabled {
     opacity: 0.5;
     cursor: wait;
 }
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #fff9ed 0%,
+        #f5eddf 65%,
+        #e9decb 100%
+    );
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image: 
+    radial-gradient(circle, #ffffff 2px, transparent 3px),
+    radial-gradient(circle, #ffffffaa 1px, transparent 2px);
+
+    background-size: 170px 170px, 110px 110px;
+    background-position: 0 0, 45px 60px;
+
+    animation: snowfall 18s linear infinite;
+}
+
+body::after {
+    opacity: 0.65;
+    animation-duration: 28s;
+    animation-delay: -12s;
+    transform: scaleX(-1);
+}
+
+@keyframes snowfall {
+    to {
+        background-position: 170px 510px, 155px 390px;
+    }
+}
+
+#treeImg {
+    filter: drop-shadow(0 8px 6px #49351f18);
+}
+
+header h1 {
+    letter-spacing: 1px;
+}
+
+.gift:not(.preview) {
+    animation: giftArrival 0.35s ease-out;
+}
+
+@keyframes giftArrival {
+    0% {
+        scale: 0.3;
+        opacity: 0;
+    }
+
+    70% {
+        scale: 1.15;
+    }
+
+    100% {
+        scale: 1;
+        opacity: 1;
+    }
+}
+
+#hangButton {
+    box-shadow: 0 3px 0 #782525;
+}
+
+#hangButton:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+#toast {
+    position: fixed;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    width: max-content;
+    max-width: 90vw;
+    padding: 12px 20px;
+
+    background: var(--green);
+    color: var(--bg);
+    border-radius: 2px;
+
+    font-size: 14px;
+    text-align: center;
+    box-shadow: 0 4px 25px #0002;
+
+    animation: toastAppear 0.2s ease-out;
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
