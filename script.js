@@ -337,13 +337,14 @@ loginForm.addEventListener("submit", async event => {
 
     try {
         await login(email.value.trim(), password.value);
-
-        loginDialog.close();
-        notify("welcome back!");
     } catch (error) {
         console.error(error);
         notify("login failed!");
+        return;
     }
+
+    loginDialog.close();
+    notify("welcome back!");
 });
 
 watchOwner(owner => {
